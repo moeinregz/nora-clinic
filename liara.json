@@ -1,0 +1,14 @@
+{
+  "app": "nora-clinic",
+  "platform": "next",
+  "port": 3000,
+  "build": {
+    "location": "germany"
+  },
+  "disks": [
+    {
+      "name": "data",
+      "mountTo": "data"
+    }
+  ]
+}

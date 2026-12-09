@@ -1,0 +1,26 @@
+/* جای عکس و ویدیو در صفحه‌های لندینگ */
+.svp .slot{margin:28px 0;max-width:100%}
+.svp .slot img,.svp .slot video{display:block;width:100%;height:auto;border-radius:16px;background:#000}
+.svp .slot figcaption{margin-top:8px;font-size:14px;color:var(--mu);text-align:center}
+.svp .slot-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px 16px;min-height:220px;aspect-ratio:16/9;border:2px dashed var(--bd2);border-radius:16px;background:var(--tint);color:var(--mu)}
+.svp .slot-box span{font-size:34px;line-height:1}
+.svp .slot-box b{font-size:16px;color:var(--pr);line-height:1.8}
+.svp .slot-box small{font-size:13px;line-height:1.8;max-width:46ch}
+.svp .slot-video .slot-box{border-color:var(--pr)}
+
+.svp .slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.svp .slot-grid .slot{margin:0}
+.svp .slot-grid .slot-box{min-height:150px;aspect-ratio:4/3;padding:14px 10px}
+.svp .slot-grid .slot-box span{font-size:26px}
+.svp .slot-grid .slot-box b{font-size:14px}
+.svp .slot-grid .slot-box small{font-size:12px}
+.svp .slot-grid .slot figcaption{font-size:13px}
+@media (max-width:760px){.svp .slot-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.svp .slot-grid{grid-template-columns:1fr}}
+
+.svp .slot-grid.one{grid-template-columns:1fr}
+.svp .slot-grid.one .slot-box{aspect-ratio:16/9;min-height:220px;padding:24px 16px}
+.svp .slot-grid.one .slot-box span{font-size:34px}
+.svp .slot-grid.one .slot-box b{font-size:16px}
+.svp .slot-grid.one .slot-box small{font-size:13px}
+.svp .slot-grid.one .slot figcaption{font-size:14px}
