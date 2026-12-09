@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import FooterCredit from '@/components/FooterCredit';
 import { CLINIC, TOOTH } from '@/lib/config';
 import { getClinic } from '@/lib/clinic';
 import { hoursLines } from '@/lib/clinicFormat';
@@ -62,6 +63,7 @@ export default function SiteShell({ children }) {
           </div>
         </div>
         <p className="bf-copy">© {CLINIC.name} · {CLINIC.tagline}، تهران</p>
+        <FooterCredit />
       </footer>
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import FooterCredit from '@/components/FooterCredit';
 import { getDb } from '@/lib/db';
 import { latestPublished } from '@/lib/blog';
 import PostCard from '@/components/blog/PostCard';
@@ -237,6 +238,7 @@ export default function Home() {
             </div>
             <footer className="ft w">
               © {CLINIC.name} · {CLINIC.tagline}، تهران
+              <FooterCredit />
             </footer>
           </section>
         </div>
