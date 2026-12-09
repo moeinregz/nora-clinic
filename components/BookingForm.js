@@ -33,8 +33,10 @@ export default function BookingForm({ services, hours }) {
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     const el = document.getElementById('book');
-    if (window.__lenis && el) window.__lenis.scrollTo(el, { offset: -110 });
-    else el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!el) return;
+    el.querySelector('[data-booking-heading]')?.focus({ preventScroll: true });
+    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -86 });
+    else el.scrollIntoView({ block: 'start' });
   }, [step]);
 
   const selectedDate = days[day];
@@ -129,11 +131,11 @@ export default function BookingForm({ services, hours }) {
     return (
       <div className="ok">
         <div className="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
-        <h2>نوبت شما ثبت شد</h2>
+        <h2 data-booking-heading tabIndex={-1}>نوبت شما ثبت شد</h2>
         <p className="sub">
           {done.name} عزیز، نوبت {done.service} در <b>{done.dateLabel}</b> ساعت <b>{fa(done.time)}</b>
         </p>
-        <div className="sum" style={{ display: 'inline-block', minWidth: 240 }}>
+        <div className="sum booking-code">
           <span>کد پیگیری</span>
           <div className="code">{done.code}</div>
         </div>
@@ -143,7 +145,7 @@ export default function BookingForm({ services, hours }) {
         <p className="sub" style={{ marginTop: 16 }}>
           برای قطعی‌شدن، درخواست را با یک لمس برای منشی کلینیک بفرستید:
         </p>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className="booking-actions">
           <a className="btn" target="_blank" rel="noopener noreferrer"
              href={`https://wa.me/${CLINIC.phoneIntl}?text=${encodeURIComponent(msg)}`}>
             ارسال از طریق واتساپ
@@ -172,7 +174,7 @@ export default function BookingForm({ services, hours }) {
       <div key={step} className="stepin">
       {step === 0 && (
         <>
-          <b className="lbl">۱. نوع خدمت را انتخاب کنید</b>
+          <b className="lbl" data-booking-heading tabIndex={-1}>۱. نوع خدمت را انتخاب کنید</b>
           <div className="opts">
             {services.map((s, i) => (
               <button key={s.id} className={`opt ${sv === i ? 'sel' : ''}`}
@@ -187,7 +189,7 @@ export default function BookingForm({ services, hours }) {
 
       {step === 1 && (
         <>
-          <b className="lbl">۲. روز مراجعه</b>
+          <b className="lbl" data-booking-heading tabIndex={-1}>۲. روز مراجعه</b>
           <div className="days">
             {days.map((d, i) => (
               <button key={d} className={`opt ${day === i ? 'sel' : ''}`}
@@ -223,22 +225,21 @@ export default function BookingForm({ services, hours }) {
 
       {step === 2 && (
         <>
-          <b className="lbl">۳. مشخصات شما</b>
+          <b className="lbl" data-booking-heading tabIndex={-1}>۳. مشخصات شما</b>
           <div className="row">
-            <div><input placeholder="نام و نام خانوادگی" value={form.name} onChange={set('name')} /></div>
+            <div><input aria-label="نام و نام خانوادگی" autoComplete="name" maxLength={80} placeholder="نام و نام خانوادگی" value={form.name} onChange={set('name')} /></div>
             <div>
-              <input type="tel" inputMode="tel" dir="ltr" style={{ textAlign: 'right' }}
+              <input type="tel" aria-label="شماره موبایل" autoComplete="tel-national" inputMode="tel" dir="ltr" style={{ textAlign: 'right' }}
                      placeholder="شماره موبایل (09xxxxxxxxx)" value={form.phone} onChange={set('phone')} />
             </div>
           </div>
-          <br />
-          <textarea rows={3} placeholder="توضیحات یا مشکل شما (اختیاری)" value={form.note} onChange={set('note')} />
+          <textarea aria-label="توضیحات یا مشکل شما (اختیاری)" maxLength={500} rows={3} placeholder="توضیحات یا مشکل شما (اختیاری)" value={form.note} onChange={set('note')} />
         </>
       )}
 
       {step === 3 && (
         <>
-          <b className="lbl">۴. بررسی و تایید نهایی</b>
+          <b className="lbl" data-booking-heading tabIndex={-1}>۴. بررسی و تایید نهایی</b>
           <div className="sum">
             <div><span>بیمار</span><b>{form.name.trim()}</b></div>
             <div><span>موبایل</span><b dir="ltr">{fa(toEn(form.phone.trim()))}</b></div>
@@ -254,7 +255,7 @@ export default function BookingForm({ services, hours }) {
       <p className="err" role="alert">{err}</p>
 
       <div className="nav">
-        <button className="btn o" style={step ? undefined : { visibility: 'hidden' }} onClick={back}>قبلی</button>
+        {step > 0 && <button className="btn o" disabled={busy} onClick={back}>قبلی</button>}
         <button className="btn" disabled={!canNext || busy} onClick={next}>
           {busy && <i className="spin" aria-hidden="true" />}
           {step === 3 ? (busy ? 'در حال ثبت…' : 'تایید و ثبت نوبت') : 'ادامه'}
