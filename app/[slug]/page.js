@@ -71,7 +71,7 @@ export default async function LandingPage({ params }) {
   const hours = hoursLines(clinic.hours);
   const others = LANDINGS.filter((x) => x.slug !== l.slug);
   const ld = graph(
-    dentistLd({ base, clinic, image: '/og-default.png', services: SERVICES }),
+    dentistLd({ base, clinic, image: '/og-default.webp', services: SERVICES }),
     breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: l.title, path: landingPath(l) }]),
     faqLd(l.faqs),
   );

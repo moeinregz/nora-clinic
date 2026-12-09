@@ -1,5 +1,6 @@
 'use client';
 import { useRef } from 'react';
+import { imgProps } from '@/lib/img';
 
 function Smile({ a }) {
   const id = a ? 'ga' : 'gb';
@@ -30,7 +31,6 @@ function Smile({ a }) {
 }
 
 // موقعیت دستگیره با متغیر CSS ‎--p‎ (۰ تا ۱۰۰) کنترل می‌شود؛
-// هم با کشیدن، هم با اسکرول (Motion.js همین متغیر را می‌چرخاند)
 // اگر تصویر «قبل» و «بعد» از پنل گذاشته شده باشد، همان‌ها نمایش داده می‌شوند؛ وگرنه تصویر گرافیکی
 export default function BeforeAfter({ before = '', after = '' }) {
   const box = useRef(null);
@@ -38,8 +38,8 @@ export default function BeforeAfter({ before = '', after = '' }) {
   const real = !!(before && after);
   return (
     <div className={'ba' + (real ? ' real' : '')} dir="ltr" ref={box} data-ba style={{ '--p': 50 }}>
-      <div className="bl">{real ? <img src={before} alt="قبل از درمان" loading="lazy" decoding="async" draggable="false" /> : <Smile a={false} />}</div>
-      <div className="bl a">{real ? <img src={after} alt="بعد از درمان" loading="lazy" decoding="async" draggable="false" /> : <Smile a />}</div>
+      <div className="bl">{real ? <img {...imgProps(before, '(max-width:600px) 90vw, 560px')} alt="قبل از درمان" loading="lazy" decoding="async" draggable="false" /> : <Smile a={false} />}</div>
+      <div className="bl a">{real ? <img {...imgProps(after, '(max-width:600px) 90vw, 560px')} alt="بعد از درمان" loading="lazy" decoding="async" draggable="false" /> : <Smile a />}</div>
       <span className="tg l">بعد</span><span className="tg r">قبل</span>
       <div className="hn"><i>⇆</i></div>
       <input className="rg" type="range" min="0" max="100" defaultValue="50"

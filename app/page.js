@@ -47,7 +47,7 @@ export default function Home() {
   const mapUrl = clinic.mapUrl;
   const hours = hoursLines(clinic.hours);
   const ld = graph(
-    dentistLd({ base, clinic, image: '/og-default.png', services: SERVICES }),
+    dentistLd({ base, clinic, image: '/og-default.webp', services: SERVICES }),
     webSiteLd({ base, name: CLINIC.name }),
     ...reels.map((r) => videoLd({ base, reel: r, clinicName: CLINIC.name })),
   );
@@ -88,9 +88,9 @@ export default function Home() {
               </div>
             </div>
             <div className="home-gallery">
-              <img src="/dental/consultation.webp" alt="معاینهٔ دندان در صندلی دندانپزشکی" fetchPriority="high" />
-              <img src="/dental/smile.webp" alt="نمای نزدیک لبخند و دندان‌ها" />
-              <img src="/dental/care.webp" alt="نمای نزدیک معاینهٔ دندان با آینه" />
+              <img src="/dental/consultation.webp" alt="معاینهٔ دندان در صندلی دندانپزشکی" fetchPriority="high" decoding="async" />
+              <img src="/dental/smile.webp" alt="نمای نزدیک لبخند و دندان‌ها" decoding="async" />
+              <img src="/dental/care.webp" alt="نمای نزدیک معاینهٔ دندان با آینه" decoding="async" />
             </div>
           </div>
         </section>
@@ -116,12 +116,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ۵) طراحی لبخند: اسکرول، لبخند را روشن می‌کند */}
+        {/* ۵) مقایسهٔ قبل و بعد درمان */}
         <section id="smile" className="sm dk">
           <div className="w sm-in">
             <div>
               <h2 data-split>تفاوت یک لبخند را ببینید</h2>
-              <p className="sub">{baReal ? (ba.caption || 'نتیجه‌ی درمان یکی از مراجعان کلینیک؛ دستگیره را بکشید تا قبل و بعد را ببینید.') : 'اسکرول کنید تا لبخند روشن‌تر شود، یا دستگیره را خودتان بکشید. (تصویر گرافیکی نمونه، نه نتیجه‌ی بیمار)'}</p>
+              <p className="sub">{baReal ? (ba.caption || 'نتیجه‌ی درمان یکی از مراجعان کلینیک؛ دستگیره را بکشید تا قبل و بعد را ببینید.') : 'دستگیره را بکشید تا دو طرف تصویر نمونه را مقایسه کنید.'}</p>
               <a className="btn" data-mag href="#book">مشاوره‌ی لبخند بگیرید</a>
             </div>
             <BeforeAfter before={ba.before} after={ba.after} />

@@ -23,7 +23,7 @@ export function generateMetadata() {
 export default function Contact() {
   const base = siteUrl(), c = getClinic(), hours = hoursLines(c.hours);
   const ld = graph(
-    dentistLd({ base, clinic: c, image: '/og-default.png', services: SERVICES }),
+    dentistLd({ base, clinic: c, image: '/og-default.webp', services: SERVICES }),
     breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: 'آدرس و تماس', path: '/contact' }]),
     clean({ '@type': 'ContactPage', url: base + '/contact', name: TITLE, inLanguage: 'fa-IR', about: { '@id': base + '/#clinic' } }),
   );

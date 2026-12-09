@@ -28,7 +28,7 @@ export default function About() {
   const base = siteUrl();
   const hours = hoursLines(c.hours);
   const ld = graph(
-    dentistLd({ base, clinic: c, image: '/og-default.png', services: SERVICES }),
+    dentistLd({ base, clinic: c, image: '/og-default.webp', services: SERVICES }),
     breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: TITLE, path: '/about' }]),
   );
   const d = c.doctor;

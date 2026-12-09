@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { imgProps } from '@/lib/img';
 import { TOOTH } from '@/lib/config';
 
 const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>;
@@ -52,7 +53,7 @@ function Reel({ r, idx }) {
       <div className="rl-frame">
         {has ? (
           <>
-            <video ref={vid} poster={r.poster || undefined} muted loop playsInline preload="none"
+            <video ref={vid} poster={imgProps(r.poster || undefined).src} muted loop playsInline preload="none"
                    onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={toggle}
                    aria-label={r.title || 'ویدیوی ریلز'} />
             <button type="button" className="rl-snd" onClick={sound} aria-label={muted ? 'روشن کردن صدا' : 'قطع صدا'}><Sound off={muted} /></button>

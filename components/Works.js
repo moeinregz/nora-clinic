@@ -30,8 +30,8 @@ function Lightbox({ list, index, onClose, onGo }) {
       <div className="lb-box">
         {hasBA ? (
           <div className="wk-ba" dir="ltr" ref={ba} style={{ '--p': 50 }}>
-            <img src={w.image_before} alt={`${w.title} — قبل`} />
-            <img className="a" src={w.image} alt={`${w.title} — بعد`} />
+            <img {...imgProps(w.image_before, '(max-width:600px) 92vw, 560px')} alt={`${w.title} — قبل`} />
+            <img className="a" {...imgProps(w.image, '(max-width:600px) 92vw, 560px')} alt={`${w.title} — بعد`} />
             <span className="tg l">بعد</span><span className="tg r">قبل</span>
             <div className="hn"><i>⇆</i></div>
             <input className="rg" type="range" min="0" max="100" defaultValue="50" aria-label="مقایسه قبل و بعد"

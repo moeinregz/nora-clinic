@@ -21,7 +21,7 @@ export function generateMetadata() {
 
 export default function WhyUs() {
   const base = siteUrl(), clinic = getClinic();
-  const ld = graph(dentistLd({ base, clinic, image: '/og-default.png', services: SERVICES }), breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: 'چرا نورا', path: '/why-us' }]));
+  const ld = graph(dentistLd({ base, clinic, image: '/og-default.webp', services: SERVICES }), breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: 'چرا نورا', path: '/why-us' }]));
   return (
     <SiteShell>
       <article>

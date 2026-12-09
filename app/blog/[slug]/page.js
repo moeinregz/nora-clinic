@@ -53,7 +53,7 @@ export default async function PostPage({ params }) {
     clean({
       '@type': 'BlogPosting', headline: post.title, description: post.seo_desc || post.excerpt,
       datePublished: post.published_at, dateModified: post.updated_at, inLanguage: 'fa-IR', mainEntityOfPage: url,
-      image: abs(base, post.cover) ? [abs(base, post.cover)] : [base + '/og-default.png'],
+      image: abs(base, post.cover) ? [abs(base, post.cover)] : [base + '/og-default.webp'],
       author, publisher: { '@type': 'Organization', name: CLINIC.name, logo: { '@type': 'ImageObject', url: base + '/icon-512.png' } },
       keywords: tags.join(', ') || undefined, articleSection: post.category || undefined,
     }),

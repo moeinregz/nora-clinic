@@ -22,7 +22,7 @@ export function generateMetadata() {
 export default function ServicesPage() {
   const base = siteUrl(), clinic = getClinic();
   const ld = graph(
-    dentistLd({ base, clinic, image: '/og-default.png', services: SERVICES }),
+    dentistLd({ base, clinic, image: '/og-default.webp', services: SERVICES }),
     breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: 'خدمات', path: '/services' }]),
     clean({ '@type': 'ItemList', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: `${base}/services/${s.slug}` })) }),
   );

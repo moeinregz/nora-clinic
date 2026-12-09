@@ -36,7 +36,7 @@ export default async function ServicePage({ params }) {
   const base = siteUrl();
   const others = SERVICES.filter((x) => x.slug !== s.slug);
   const ld = graph(
-    dentistLd({ base, clinic, image: '/og-default.png', services: SERVICES }),
+    dentistLd({ base, clinic, image: '/og-default.webp', services: SERVICES }),
     serviceLd({ base, service: s }),
     breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: s.title, path: `/services/${s.slug}` }]),
     faqLd(s.faqs),

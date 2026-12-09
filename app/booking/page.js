@@ -33,7 +33,7 @@ export default function BookingPage() {
   const base = siteUrl(), clinic = getClinic();
   const services = getDb().prepare('SELECT id, emoji, title, duration_min FROM services WHERE active = 1 ORDER BY id').all();
   const ld = graph(
-    dentistLd({ base, clinic, image: '/og-default.png', services: SERVICES }),
+    dentistLd({ base, clinic, image: '/og-default.webp', services: SERVICES }),
     breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: 'نوبت آنلاین', path: '/booking' }]),
     faqLd(BOOKING.faqs),
     clean({ '@type': 'WebPage', '@id': base + '/booking', url: base + '/booking', name: TITLE, inLanguage: 'fa-IR', potentialAction: { '@type': 'ReserveAction', name: 'دریافت نوبت', target: { '@type': 'EntryPoint', urlTemplate: base + '/booking' } } }),

@@ -43,34 +43,6 @@ export default function Motion() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    const cleanups = [];
-    const ease3 = (t) => 1 - Math.pow(1 - t, 3);
-
-    const rail = q('.rail')[0], railT = q('.rail-t')[0], railSkip = q('.rail-skip')[0];
-    let activePin = null;
-
-    // «ریل راهنما»: وقتی صفحه روی یک بخش قفل است، درصد پیشرفت و دکمه‌ی «رد شدن» نشان می‌دهد
-    const watch = (pin, label) => ScrollTrigger.create({
-      start: () => pin.start, end: () => pin.end,
-      onToggle: (s) => {
-        if (s.isActive) { activePin = pin; railT.textContent = label; rail.classList.add('on'); }
-        else if (activePin === pin) { activePin = null; rail.classList.remove('on'); }
-      },
-      onUpdate: (s) => { if (activePin === pin) rail.style.setProperty('--rp', s.progress.toFixed(3)); },
-    });
-    const onSkip = () => { if (activePin) lenis.scrollTo(activePin.end + 6, { duration: 1.3, easing: ease3 }); };
-    railSkip.addEventListener('click', onSkip);
-    cleanups.push(() => railSkip.removeEventListener('click', onSkip));
-
-    // ورود نرم به بخش‌های قفل‌شونده: قبل از قفل شدن، کم‌کم بزرگ و پررنگ می‌شوند
-    const enter = (sel) => {
-      const el = q(sel)[0];
-      if (!el) return;
-      gsap.fromTo(el, { scale: 0.95, opacity: 0.25 }, {
-        scale: 1, opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'top top', scrub: true },
-      });
-    };
     const splitIn = (el, trig) => {
       const w = q('.sw>span', el);
       gsap.set(w, { yPercent: 115 });
@@ -86,32 +58,7 @@ export default function Motion() {
         if (l.direction === 1 && l.scroll > 500) hd?.classList.add('up');
         else if (l.direction === -1) hd?.classList.remove('up');
       });
-      // ================= ۵) طراحی لبخند =================
-      const sm = q('.sm')[0];
-      if (sm) {
-        const ba = q('[data-ba]', sm)[0], inp = q('input', ba)[0], o = { p: 6 };
-        splitIn(q('h2', sm)[0], sm);
-        enter('.sm-in');
-        ba.style.setProperty('--p', 6); inp.value = 6;
-        gsap.set(ba, { scale: 0.88 });
-        const mm = gsap.matchMedia();
-        mm.add({ desk: '(min-width: 901px)', mob: '(max-width: 900px)' }, (c) => {
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: sm, start: 'top top', end: '+=' + (c.conditions.desk ? 130 : 95) + '%', pin: true, scrub: true, anticipatePin: 1 },
-          });
-          tl.to(ba, { scale: 1, duration: 0.25, ease: 'power2.out' }, 0)
-            .fromTo(o, { p: 6 }, {
-              p: 94, duration: 1, ease: 'none',
-              onUpdate: () => { ba.style.setProperty('--p', o.p.toFixed(1)); inp.value = o.p; },
-            }, 0.1);
-          const w = watch(tl.scrollTrigger, 'طراحی لبخند');
-          return () => w.kill();
-        });
-        cleanups.push(() => mm.revert());
-      }
-
-      // ================= بقیه‌ی تیترها و محتوا (بعد از قفل‌ها ساخته می‌شوند تا موقعیتشان درست محاسبه شود) =================
-      q('[data-split]').forEach((el) => { if (!el.closest('.sm')) splitIn(el, el); });
+      q('[data-split]').forEach((el) => splitIn(el, el));
       q('[data-fade]').forEach((el) => {
         gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: +el.dataset.fade || 0, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
       });
@@ -153,7 +100,6 @@ export default function Motion() {
     return () => {
       removeEventListener('load', onLoad);
       document.removeEventListener('click', onClick);
-      cleanups.forEach((f) => f());
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -161,17 +107,5 @@ export default function Motion() {
     };
   }, []);
 
-  return (
-    <>
-      <div className="sbar" aria-hidden="true" />
-      <div className="rail" role="group" aria-label="پیشرفت این بخش">
-        <svg viewBox="0 0 36 36" className="rail-ring" aria-hidden="true">
-          <circle cx="18" cy="18" r="15" />
-          <circle className="rail-v" cx="18" cy="18" r="15" pathLength="1" />
-        </svg>
-        <span className="rail-t" />
-        <button type="button" className="rail-skip">رد شدن</button>
-      </div>
-    </>
-  );
+  return <div className="sbar" aria-hidden="true" />;
 }

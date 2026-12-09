@@ -24,7 +24,7 @@ export function generateMetadata() {
 export default function SmileDesign() {
   const base = siteUrl(), clinic = getClinic();
   const ba = getBA(), baReal = !!(ba.before && ba.after);
-  const ld = graph(dentistLd({ base, clinic, image: '/og-default.png', services: SERVICES }), breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: 'طراحی لبخند', path: '/smile-design' }]), faqLd(SMILE.faqs));
+  const ld = graph(dentistLd({ base, clinic, image: '/og-default.webp', services: SERVICES }), breadcrumbLd(base, [{ name: 'خانه', path: '/' }, { name: 'طراحی لبخند', path: '/smile-design' }]), faqLd(SMILE.faqs));
   return (
     <SiteShell>
       <article>

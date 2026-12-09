@@ -15,7 +15,7 @@ const nextConfig = {
     return [
       { source: '/:path*', headers: securityHeaders },
       // فایل‌های ثابت برند: کش بلندمدت
-      { source: '/:file(icon-192.png|icon-512.png|og-default.png)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
+      { source: '/:file(icon-192.png|icon-512.png|og-default.webp)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];
   },
 };
